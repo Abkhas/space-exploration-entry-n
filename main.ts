@@ -27,6 +27,17 @@ cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
 
+// THE LAST HARVEST hands in exactly four screenshots, cover first by name; the judge
+// reads the game through them, so check they are all present and non-empty here and
+// fail fast naming the missing one instead of handing in a thinner dossier.
+const harvestShots = ['1-cover.jpg', '2-scan.jpg', '3-rover.jpg', '4-arrival.jpg'];
+for (const shot of harvestShots) {
+  const shotPath = join(here, 'screenshots', shot);
+  if (!existsSync(shotPath) || lstatSync(shotPath).size === 0) {
+    throw new Error(`main.ts: screenshots/${shot} is missing or empty; the four shots are the entry`);
+  }
+}
+
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes the bytes; the others refuse an entry the
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of game
 // files, in all, or a path under game/ over 1000 bytes: game/ counts beside /output's own 1000-entry cap, its
