@@ -1,0 +1,65 @@
+<!doctype html>
+<!--
+THE LAST HARVEST — a space exploration game for make.fun's "Make the best space exploration game".
+
+PITCH: The Blight — a grey rot-front — is eating the Rye Reach, one world at a time.
+Captain Wren Halloran flies SV GRANARY, a seed-vault ship carrying humanity's last seed
+bank, across eight worlds to the garden world QUINOA before the Blight swallows it.
+Fuel is short (FUEL 49/60) and the Blight is not: every leg is a priced choice — RYE or
+MILLET, not both — and the route is ten priced legs, not one dilemma repeated. 201 of 300
+souls are safe. The rest wait on OAT, MILLET and QUINOA while the Blight takes a world
+every few days. AMARANTH is already gone.
+
+FEATURE CHECKLIST:
+- 8 original worlds, each painted as a place in three layers: a lit surface with texture
+  (amber grain bands, hurricane spirals, ash fields, lava cracks, ocean swells, ice
+  crevasses, aurora, garden continents), a terminator with a lit limb and lights on the
+  night side, and a halo of atmosphere in the world's own colour. QUINOA is a ringed amber
+  harvest giant big enough to dominate the frame, her rings passing in front of the disc,
+  two moons beside her.
+- A sky with depth: nebula washes in amber, violet and teal, three star layers, a vignette
+  — never a flat fill.
+- The Blight front: a textured grey wall sweeping in from the right with a pale glowing
+  edge and drifting spores, AMARANTH already lost inside it, OAT and MILLET on timers.
+- A wider machine underneath: ten priced legs in a route table with a choice per leg
+  (BURN pays fuel, RIDE THE BLIGHT pays hull); a persistent system ledger (SITES 34/48,
+  CONTRACTS 11/30, VAULT 1/3, RESCUED 201/300, every system visited or not); a relic hunt
+  (the Seed Vault, 3 heirloom strains across RYE, MILLET and TEFF); a derelict boarding
+  board (ISV CHAFF: 3 conduits, 2/3 lit, airlock timer 03:12, cut bulkhead); direct
+  piloting (WASD thrust with a visible drift vector) — not menu selections.
+- Three modes: ship piloting on the chart, rover surface ops on MILLET (land HULL 84 -> 72,
+  drive to the beacon, secure heirloom strain 2, CREW +6, RESCUED +24), and derelict
+  boarding on TEFF (route power through 3 conduits before the Blight reaches the airlock).
+- Resource economy with one reconciled state: FUEL, HULL, CREW, SEED, CONTRACTS, SITES,
+  VAULT, RESCUED — every leg, scan, boarding run and rescue prints its numbers to the same
+  ledger. The BARLEY shortcut lane cuts 4 fuel off every leg after the scan.
+- Discovery log: every event lands as a SOL-stamped line; the fresh line pops on the shot
+  that earned it. Win: 300 souls safe on QUINOA. Lose: fuel, hull or time runs out.
+- Deterministic screenshots: ?shot=1 cover (one dominant world + the dilemma) · ?shot=2
+  BARLEY scan (route table + boarding board) · ?shot=3 MILLET rover · ?shot=4 QUINOA
+  arrival — same seed, same frame, every run.
+
+CONTROLS: WASD / arrows thrust (drift carries the ship) · 1–8 select a world · ENTER fly to
+it · T arm/disarm RIDE THE BLIGHT · SPACE scan (BARLEY) · E board the derelict — route power
+through the conduits · R deploy rover (MILLET) · ← → / A D drive the rover · ENTER at the
+beacon to secure the strain · ESC leave a mode · R restart after mission over. Click a
+world to select it; click it again to fly. No network, no sound, plain static files:
+game/index.html and its ES modules.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE LAST HARVEST — Carry the Seed Bank Home</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #05070a; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+<div id="status" role="status">THE LAST HARVEST — SV GRANARY carries humanity's last seed bank to QUINOA.</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
